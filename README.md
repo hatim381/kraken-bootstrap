@@ -70,3 +70,5 @@ docker run --rm -e OUTPUT_DIR=/out -v "$(pwd)/out:/out" kraken-bootstrap
 Le conteneur tourne avec l'utilisateur `app` (uid 1000), pas en root. Sous Linux, `out/` doit être accessible en écriture à cet utilisateur.
 
 Sous PowerShell, remplace `mkdir -p out` par `mkdir out -Force` et `$(pwd)` par `${PWD}`.
+
+Quand le job réussit, il affiche `Écrit : …`.

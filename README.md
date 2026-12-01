@@ -72,3 +72,5 @@ Le conteneur tourne avec l'utilisateur `app` (uid 1000), pas en root. Sous Linux
 Sous PowerShell, remplace `mkdir -p out` par `mkdir out -Force` et `$(pwd)` par `${PWD}`.
 
 Quand le job réussit, il affiche `Écrit : …`.
+
+Docker Desktop doit être lancé avant ces commandes.

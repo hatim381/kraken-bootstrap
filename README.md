@@ -1,4 +1,4 @@
-# kraken-bootstrap (fil rouge Kraken)
+# kraken-bootstrap — job de données vélos (fil rouge Kraken)
 
 Petit job de données (stations de vélos en libre-service → taux de remplissage → Parquet) utilisé comme fil rouge des TP ; il servira aussi de premier job à déployer avec Kraken, le projet du module.
 

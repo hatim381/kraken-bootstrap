@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from app.main import run
+from app.main import REQUIRED_COLUMNS, run, transform
 
 pytestmark = pytest.mark.quality
 
@@ -50,7 +50,10 @@ def job_output(tmp_path_factory) -> pd.DataFrame:
 
 @pytest.mark.unit
 def test_unit_status_is_a_known_value():
-    pytest.skip("À FAIRE plus tard (non obligatoire)")
+    # Sur un petit jeu en mémoire : chaque status produit par transform est connu.
+    status = transform(small_frame())["status"]
+    inconnus = sorted(set(status) - EXPECTED_STATUS)
+    assert not inconnus, f"status inconnus : {inconnus}"
 
 
 # --- integration ----------------------------------------------------------
@@ -64,7 +67,9 @@ def test_integration_row_count_is_plausible(job_output):
 
 @pytest.mark.integration
 def test_integration_fill_rate_is_between_0_and_1(job_output):
-    pytest.skip("À FAIRE plus tard (non obligatoire)")
+    # Un taux de remplissage est une proportion : 0 (vide) à 1 (pleine).
+    hors_bornes = job_output.loc[~job_output["fill_rate"].between(0, 1), "station_id"].tolist()
+    assert not hors_bornes, f"fill_rate hors de [0, 1] pour station_id : {hors_bornes}"
 
 
 @pytest.mark.integration
@@ -86,4 +91,9 @@ def test_integration_station_id_is_unique(job_output):
 
 @pytest.mark.integration
 def test_integration_columns_and_types(job_output):
-    pytest.skip("À FAIRE plus tard (non obligatoire)")
+    # Le contrat de sortie : les colonnes d'entrée + fill_rate + status, avec les bons types.
+    attendues = REQUIRED_COLUMNS + ["fill_rate", "status"]
+    assert list(job_output.columns) == attendues, f"colonnes : {list(job_output.columns)}"
+    assert pd.api.types.is_integer_dtype(job_output["station_id"]), "station_id doit être entier"
+    assert pd.api.types.is_float_dtype(job_output["fill_rate"]), "fill_rate doit être décimal"
+    assert job_output["status"].map(type).eq(str).all(), "status doit être du texte"
